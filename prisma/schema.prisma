@@ -1,0 +1,59 @@
+// Uganda Insights Sentinel Edition - Prisma Schema
+// Database: SQLite for local development
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Economic Data Models
+model EconomicData {
+  id            Int      @id @default(autoincrement())
+  indicator     String   // e.g., "inflation", "trade_balance", "gdp"
+  value         Float
+  date          DateTime
+  source        String   // e.g., "UBOS"
+  category      String   // e.g., "inflation", "trade", "gdp"
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Blocked IPs for Sentinel Firewall
+model BlockedIP {
+  id            Int      @id @default(autoincrement())
+  ipAddress     String   @unique
+  country       String?
+  reason        String
+  blockedAt     DateTime @default(now())
+  expiresAt     DateTime
+  isActive      Boolean  @default(true)
+}
+
+// Business Records for Sovereignty Credit Score
+model Business {
+  id            Int      @id @default(autoincrement())
+  name          String
+  registrationNumber String
+  sector        String
+  localValueAddition Float @default(0) // 0-100 score
+  supplyChainTransparency Float @default(0) // 0-100 score
+  sovereigntyScore Int?    // 0-100 calculated score
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Sentiment Analysis Results
+model SentimentAnalysis {
+  id            Int      @id @default(autoincrement())
+  text          String
+  sentiment     String   // "positive", "negative", "neutral"
+  polarity      Float    // -1 to 1
+  subjectivity  Float    // 0 to 1
+  language      String   // "en", "lug"
+  volatilityScore Float?  // Economic volatility indicator
+  analyzedAt    DateTime @default(now())
+}
