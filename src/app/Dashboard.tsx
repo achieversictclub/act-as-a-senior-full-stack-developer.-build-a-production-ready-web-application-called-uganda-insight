@@ -60,30 +60,40 @@ export default function Dashboard() {
     try {
       // Fetch economic data
       const inflationRes = await fetch('http://localhost:3001/api/economic-data?category=inflation');
-      const inflation = await inflationRes.json();
-      setInflationData(inflation);
+      if (inflationRes.ok) {
+        const inflation = await inflationRes.json();
+        setInflationData(Array.isArray(inflation) ? inflation : []);
+      }
 
       const tradeRes = await fetch('http://localhost:3001/api/economic-data?category=trade');
-      const trade = await tradeRes.json();
-      setTradeData(trade);
+      if (tradeRes.ok) {
+        const trade = await tradeRes.json();
+        setTradeData(Array.isArray(trade) ? trade : []);
+      }
 
       const gdpRes = await fetch('http://localhost:3001/api/economic-data?category=gdp');
-      const gdp = await gdpRes.json();
-      setGdpData(gdp);
+      if (gdpRes.ok) {
+        const gdp = await gdpRes.json();
+        setGdpData(Array.isArray(gdp) ? gdp : []);
+      }
 
       // Fetch businesses
       const businessRes = await fetch('http://localhost:3001/api/businesses');
-      const businessData = await businessRes.json();
-      setBusinesses(businessData);
+      if (businessRes.ok) {
+        const businessData = await businessRes.json();
+        setBusinesses(Array.isArray(businessData) ? businessData : []);
+      }
 
       // Fetch sentiments
       const sentimentRes = await fetch('http://localhost:3001/api/sentiment/history?limit=20');
-      const sentimentData = await sentimentRes.json();
-      setSentiments(sentimentData);
+      if (sentimentRes.ok) {
+        const sentimentData = await sentimentRes.json();
+        setSentiments(Array.isArray(sentimentData) ? sentimentData : []);
+      }
 
       setError(null);
     } catch (err) {
-      setError('Failed to connect to backend. Make sure the server is running.');
+      setError('Failed to connect to backend. Make sure the server is running on port 3001.');
       console.error(err);
     } finally {
       setLoading(false);
